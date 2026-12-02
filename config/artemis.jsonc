@@ -7,13 +7,13 @@
   // 1. Global Default Model (Applied to all sub-agents unless overridden below)
   // ------------------------------------------------------------------------------
   "default": {
-    "provider": "google",
-    "model": "gemini-3.8-flash",
-    "thinking_level": "medium",
+    "provider": "custom",
+    "model": "codex/gpt-5.6-sol",
+    "temperature": 0,
     "fallback": {
-      "provider": "google",
-      "model": "gemini-3.7-flash",
-      "thinking_level": "medium"
+      "provider": "custom",
+      "model": "codex/gpt-5.6-sol",
+      "temperature": 0
     }
   },
 
@@ -22,14 +22,14 @@
   // ------------------------------------------------------------------------------
   "presets": {
     "gemini-flagship": {
-      "provider": "google",
-      "model": "gemini-3.8-flash",
-      "fallback": { "provider": "google", "model": "gemini-3.7-flash" }
+      "provider": "custom",
+      "model": "codex/gpt-5.6-sol",
+      "fallback": { "provider": "custom", "model": "gemini-3.7-flash" }
     },
     "gemini-flash": {
-      "provider": "google",
+      "provider": "custom",
       "model": "gemini-2.5-flash",
-      "fallback": { "provider": "google", "model": "gemini-2.0-flash" }
+      "fallback": { "provider": "custom", "model": "gemini-2.0-flash" }
     },
     "openai-gpt4o": {
       "provider": "openai",
@@ -37,9 +37,9 @@
       "fallback": { "provider": "openai", "model": "gpt-4o-mini" }
     },
     "cost-saving": {
-      "provider": "google",
-      "model": "gemini-3.5-flash-lite",
-      "fallback": { "provider": "google", "model": "gemini-3.1-flash-lite" }
+      "provider": "custom",
+      "model": "codex/gpt-5.6-sol",
+      "fallback": { "provider": "custom", "model": "codex/gpt-5.6-sol" }
     },
     "local-ollama": {
       "provider": "openai",
@@ -75,10 +75,10 @@
     // To achieve accurate [x, y] point and bounding box localization, this node MUST use specialized Gemini ER (Embodied Reasoning / Robotics) models:
     // e.g., "gemini-robotics-er-2-preview". Non-ER models will fail spatial coordinate detection.
     "object_detector": {
-      "model": "gemini-robotics-er-2-preview",
+      "model": "codex/gpt-5.6-sol",
       "fallback": {
-        "provider": "google",
-        "model": "gemini-robotics-er-2-preview"
+        "provider": "custom",
+        "model": "codex/gpt-5.6-sol"
       }
     },
 
@@ -95,10 +95,10 @@
 
     // 🔽 Hopper: Fast lightweight package name locator
     "hopper": {
-      "model": "gemini-3.5-flash-lite",
+      "model": "codex/gpt-5.6-sol",
       "fallback": {
-        "provider": "google",
-        "model": "gemini-3.1-flash-lite"
+        "provider": "custom",
+        "model": "codex/gpt-5.6-sol"
       }
     },
 
@@ -144,8 +144,8 @@
       // Summarizes intermediate steps in background without blocking the runner,
       // replacing images only after strictly objective, high-density summaries are ready.
       "step_summarizer": {
-        "enabled": true, // Whether background step summarization is active
-        "model": "gemini-3.5-flash-lite", // Lightweight model for fast background inference
+        "enabled": false, // Off: the summarizer has no model wired to Magpie; it only retried and stalled each step
+        "model": "codex/gpt-5.6-sol", // Lightweight model for fast background inference
         "prune_history_xml": true // Prune outdated heavy XML trees from historical steps
       }
     },
@@ -246,7 +246,7 @@
         // call each); milestone closes are exempt, the hard line waives it.
         "min_steps": 3,
         "target_source_tokens": 2000,
-        "model": "gemini-3.8-flash",
+        "model": "codex/gpt-5.6-sol",
         "max_chunks": 8
         // "max_eras": 8 // independent era cap; omitted = follows max_chunks
       },
